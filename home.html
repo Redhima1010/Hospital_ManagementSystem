@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home</title>
+    
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js" defer></script>
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+    <link rel="shortcut icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico">
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111">
+    <link rel="canonical" href="https://codepen.io/Koziuk-S/pen/zEwXYg">
+ 
+
+
+<style>
+  
+@charset "UTF-8";
+.main-nav {
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+.main-nav * {
+  box-sizing: border-box;
+}
+.main-nav .nav-content, .main-nav .tuggle-content {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 30px;
+}
+.main-nav .nav-content .left-content, .main-nav .tuggle-content .left-content,
+.main-nav .nav-content .right-content,
+.main-nav .tuggle-content .right-content {
+  z-index: 10;
+}
+.main-nav .left-content,
+.main-nav .right-content {
+  display: flex;
+}
+.main-nav .nav-item {
+  margin-right: 20px;
+}
+.main-nav .right-content .nav-item:last-child {
+  margin-right: 0;
+}
+.main-nav ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.main-nav .tuggle-btn {
+  display: none;
+  position: relative;
+  width: 35px;
+  height: 24px;
+  transform: rotate(0deg);
+  transition: 0.5s ease-in-out;
+  cursor: pointer;
+}
+.main-nav .tuggle-btn span {
+  display: block;
+  position: absolute;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: #000;
+  border-radius: 5px;
+  opacity: 1;
+  transition: 0.25s ease-in-out;
+}
+.main-nav .tuggle-btn span:nth-child(1) {
+  top: 0px;
+}
+.main-nav .tuggle-btn span:nth-child(2), .main-nav .tuggle-btn span:nth-child(3) {
+  top: 11px;
+}
+.main-nav .tuggle-btn span:nth-child(4) {
+  top: 22px;
+}
+.main-nav .tuggle-content {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding-left: 75px;
+}
+.main-nav.open .tuggle-btn span:nth-child(1),
+.main-nav.open .tuggle-btn span:nth-child(4) {
+  top: 50%;
+  left: 50%;
+  width: 0;
+  opacity: 0;
+}
+.main-nav.open .tuggle-btn span:nth-child(2) {
+  transform: rotate(45deg);
+}
+.main-nav.open .tuggle-btn span:nth-child(3) {
+  transform: rotate(-45deg);
+}
+.main-nav.active {
+  position: fixed;
+  background-color: #fff;
+}
+
+@media (min-width: 860px) {
+  .main-nav .tuggle-content {
+    height: 100%;
+  }
+}
+@media (max-width: 860px) {
+  .main-nav .tuggle-btn {
+    display: block;
+  }
+  .main-nav .tuggle-content {
+    padding-left: 30px;
+    flex-direction: column;
+    visibility: hidden;
+  }
+  .main-nav .tuggle-content .left-content,
+.main-nav .tuggle-content .right-content {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .main-nav .tuggle-content .right-content {
+    border-top: 1px solid #c1c1c1;
+    padding-top: 20px;
+  }
+  .main-nav .tuggle-content .nav-item {
+    margin-right: 0;
+    margin-bottom: 40px;
+  }
+  .main-nav .tuggle-content .nav-item:last-child {
+    margin-bottom: 0;
+  }
+  .main-nav.open .tuggle-content {
+    top: 100%;
+    visibility: initial;
+    background-color: #fff;
+  }
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Montserrat", sans-serif;
+}
+body * {
+  box-sizing: border-box;
+}
+
+.main-nav ul {
+  text-transform: uppercase;
+}
+.main-nav li {
+  display: flex;
+  align-items: center;
+}
+.main-nav a {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.2;
+  color: #fff;
+  text-decoration: none;
+}
+.main-nav a:hover {
+  text-decoration: underline;
+}
+.main-nav .tuggle-btn {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+.main-nav .tuggle-btn span {
+  background: #fff;
+}
+.main-nav .tuggle-content {
+  padding-left: 100px;
+}
+.main-nav .logo {
+  background: url("9c4de3342d42fd85eaa88db4bcb74bc6.jpg") no-repeat center/cover;
+  display: block;
+  width: 55px;
+  height: 40px;
+}
+.main-nav .registration {
+  position: relative;
+  padding: 10px 40px 10px 20px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  transition: all 0.3s ease-in-out;
+}
+.main-nav .registration:after {
+  position: absolute;
+  right: 15px;
+  top: 9px;
+  content: "→";
+  color: #2dbe60;
+}
+.main-nav .registration:hover, .main-nav .registration:focus {
+  border-color: #2dbe60;
+  text-decoration: none;
+}
+.main-nav.open {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+.main-nav.open .tuggle-content {
+  box-shadow: 0px 5px 12px -8px #000;
+}
+.main-nav.active {
+  background-color: #fff;
+  box-shadow: 0px 0px 7px -2px #000;
+}
+.main-nav.active a {
+  color: #333;
+}
+.main-nav.active span {
+  background: #333;
+}
+.main-nav.active .registration {
+  border-color: #2dbe60;
+  background-color: #2dbe60;
+  color: #fff;
+}
+.main-nav.active .registration:after {
+  color: #fff;
+}
+.main-nav.active .registration:hover {
+  border-color: #28a956;
+  background-color: #28a956;
+}
+
+@media (max-width: 860px) {
+  .main-nav .tuggle-content {
+    padding-right: 90px;
+  }
+  .main-nav .tuggle-content .nav-item {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #c1c1c1;
+  }
+  .main-nav .tuggle-content .nav-item:last-child {
+    border-bottom: none;
+  }
+  .main-nav.open .tuggle-content {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+  .main-nav.active .tuggle-content {
+    background-color: #fff;
+  }
+}
+header {
+  display: flex;
+  height: 500px;
+  background: url("55265170588.png") no-repeat center/cover;
+  color: #fff;
+}
+header .header-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 30px;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(45, 36, 45, 0.2);
+}
+header h1 {
+  margin: 0;
+  padding: 0;
+  font-size: 40px;
+  font-weight: 400;
+}
+header p {
+  font-size: 22px;
+  font-weight: 300;
+}
+
+.content-container {
+  padding: 0 30px;
+}
+.content-container h2 {
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.content-container p {
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+</style>
+  </head>
+
+
+<body>
+    <nav class="main-nav">
+        <div class="nav-content">
+          <ul class="left-content">
+            <li class="nav-item">
+              <a class="nav-link logo" href="#header"></a>
+            </li>
+      
+            <li class="nav item tuggle-btn">
+              <div class="tuggle-btn-content">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </li>
+          </ul>
+      
+          <ul class="right-content">
+            
+            <li class="nav-item">
+              <a class="nav-link" href="LOGIN.html"><b>LOGIN</b></a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="CONTACT.html"><b>CONTACT US</b></a>
+            </li>
+      
+            <li class="nav-item">
+              <a class="nav-link registration" href="appointments.html"><b>BOOK AN APPOINTMENT</b></a>
+            </li>
+          </ul>
+        </div>
+      
+        <div class="tuggle-content">
+          <ul>
+            <li class="nav-item">
+              <a class="nav-link" href="#some-content-1"><b>SERVICES</b></a>
+            </li>
+      
+            <li class="nav-item">
+              <a class="nav-link" href="#some-content-2"><B>HOSPITAL STAFF</B></a>
+            </li>
+      
+            <li class="nav-item">
+              <a class="nav-link" href="#some-content-3"><B>ABOUT US</B></a>
+            </li>
+      
+          </ul>
+        </div>
+      </nav>
+      
+      <header id="header">
+        <div class="header-content">
+          <h1  style="font-family:verdana"><b>MARS HOSPITALS</b></h1>
+      
+          <p><b>WE ARE DETERMINED FOR YOUR BETTER LIFE</b></p>
+        </div>
+      </header>
+      
+      <section id="some-content-1">
+        <div class="content-container">
+          <h2>Welcome to MARS</h2>
+      
+          <p>MARS H0SPITALS are a leading healthcare institution dedicated to providing exceptional medical care in a compassionate environment. With a team of highly skilled professionals, state-of-the-art facilities, and advanced technology, we offer a wide range of specialized services across various medical specialties. Our commitment to patient-centered care ensures open communication, respect for preferences, and active involvement in treatment decisions. We prioritize safety, hygiene, and patient comfort, creating a secure and comfortable environment. From routine check-ups to specialized treatments, we are here to provide you with the highest quality healthcare services. Thank you for choosing our hospital as your trusted healthcare partner.</p>
+      
+          <p>We understand that healthcare is a collaborative effort, and we strive to establish strong partnerships with our patients. We prioritize open communication, respect patient preferences, and involve them in their treatment decisions. Our goal is to empower individuals to actively participate in their healthcare journey, fostering a sense of trust, confidence, and shared responsibility.
+          </p>
+        </div>
+      </section>
+<br>      
+      <section id="some-content-2">
+        <div class="content-container">
+          <h2>SERVICES</h2>
+          <P>Our hospital is equipped with various departments, each specializing in a specific area of healthcare. Here is an overview of the departments you can find in our hospital:
+
+          </P>
+          <UL>
+            <LI><p>General Medicine/Internal Medicine:</p>
+             <p>This department focuses on the diagnosis, treatment, and management of general medical conditions, providing primary healthcare services.
+             </p>
+            </LI>
+            <LI><p>Surgery:</p>
+              <p>The surgical department specializes in performing a wide range of surgical procedures, including general surgery, orthopedic surgery, cardiovascular surgery, neurosurgery, and more.
+              </p>
+             </LI>
+             <LI><p>Cardiology:</p>
+              <p>This department deals with heart-related conditions and offers diagnostic tests, non-invasive procedures, and interventions for heart diseases.
+              </p>
+             </LI>
+             <LI><p>Oncology:</p>
+              <p>The oncology department is dedicated to the prevention, diagnosis, and treatment of various types of cancers, providing chemotherapy, radiation therapy, and surgical interventions.
+              </p>
+             </LI>
+             <LI><p>Neurology:</p>
+              <p>This department focuses on the diagnosis and treatment of disorders related to the nervous system, including conditions like epilepsy, stroke, multiple sclerosis, and neurodegenerative diseases.
+              </p>
+             </LI>
+             <LI><p>Pediatrics:</p>
+              <p>The pediatric department specializes in the medical care of infants, children, and adolescents, providing vaccinations, routine check-ups, and treatment for various pediatric conditions.
+              </p>
+             </LI>
+             <LI><p>Obstetrics and Gynecology:</p>
+              <p>This department offers comprehensive care for women's reproductive health, including prenatal care, childbirth, gynecological surgeries, and treatment for reproductive disorders.
+              </p>
+             </LI>
+             <LI><p>Orthopedics:</p>
+              <p>The orthopedic department focuses on the diagnosis and treatment of musculoskeletal conditions, including bone fractures, joint replacements, and sports injuries.
+              </p>
+             </LI>
+             <LI><p>Emergency Medicine:</p>
+              <p>This department provides immediate medical care for acute illnesses, injuries, and emergencies, ensuring timely and critical care for patients in need.
+              </p>
+             </LI>
+             
+          </UL>
+          </div>
+      </section>
+      <br>
+      
+      <section id="some-content-3">
+        <div class="content-container">
+          <h2>HOSPITAL STAFF</h2>
+          <ul>
+            <p style="font-weight: 500; font-size: large;">General Medicine</p> 
+              <li>Dr.Arjun Patel</li>
+              <li>Dr.Aryan Sharma</li>
+              <li>Dr.Rohit Gupta</li>
+            <p style="font-weight: 500; font-size: large;">Surgeons</p>
+              <li>Dr.Rajesh Kumar</li>
+              <li>Dr.Rahul Singh</li>
+              <li>Dr.Akash Verma</li>
+            <p style="font-weight: 500; font-size: large;">Cardiologists</p>
+              <li>Dr.Abhishek Desai</li>
+              <li>Dr.Devendra Joshi</li>
+              <li>Dr.Siddharth Mishra</li>
+            <p style="font-weight: 500; font-size: large;">Oncologists</p>
+              <li>Dr.Deepak Choudhary</li>
+              <li>Dr. S Rama Swamy</li>
+              <li>Dr. Sudeep Reddy</li>
+            <p style="font-weight: 500; font-size: large;">Neurologists</p>
+              <li>Dr. Sahiti </li>
+              <li>Dr. Shruti Koncham  </li>
+              <li>Dr. Reetika Sharma  </li>
+            <p style="font-weight: 500; font-size: large;">Pediatricians</p>
+              <li>Dr. Manilesh chinnaswany  </li>
+              <li>Dr. Vijaylakshmi </li>
+              <li>Dr. Lakshmi Sireesha </li>
+            <p style="font-weight: 500; font-size: large;">Gynaecologists</p> 
+              <li>Dr. Anand </li>
+              <li>Dr. Anjali Desai </li>
+              <li>Dr. Swapna </li>
+            <p style="font-weight: 500; font-size: large;">Orthopedicians</p> 
+              <li>Dr. Gupta </li>
+              <li>Dr. Singh </li> 
+              <li>Dr. Sharma </li>
+            </ul>
+          </div>
+      </section>
+      
+      <section id="some-content-4">
+        <div class="content-container">
+          <h2>ABOUT US</h2>
+      
+          <p>This hospital is founded by the following highly qualified professionals - Manikanta, Manasvi, Asma, Redhima, Ritika and Sruchi ; hence the name MARS was established.The founders of our hospital are visionary individuals who embarked on a mission to establish a healthcare institution that would make a lasting impact on the community. With a deep understanding of the importance of quality healthcare, they envisioned a hospital that would provide comprehensive and compassionate medical services. These dedicated individuals brought together their expertise, resources, and passion to create a state-of-the-art facility equipped with cutting-edge technology and exceptional medical professionals. Their vision and leadership have laid the foundation for our hospital's success, ensuring that it continues to deliver excellence in patient care, innovation, and community health. We are grateful for their unwavering commitment to improving healthcare and their enduring legacy.</p>
+      
+          </div>
+      </section>
+
+      <br>
+      <br>
+
+ 
+      <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-2c7831bb44f98c1391d6a4ffda0e1fd302503391ca806e7fcc7b9b87197aec26.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+      <script id="rendered-js">
+        
+class ResponsiveNav {
+  constructor(options) {
+    this.state = options.state;
+    this.nav = options.nav;
+    this.checkpoint = options.checkpoint;
+    this.navContent = `${options.nav} *`;
+    this.tuggleBtn = options.tuggleBtn;
+    this.tuggleBtnContent = `${options.tuggleBtn} *`;
+    this.navLink = options.navLink;
+    this.navLinkContent = `${options.navLink} *`;
+
+    this.$nav = $(this.nav);
+
+    this._eddClickEvents();
+    this._addResizeEvent();
+  }
+  _addResizeEvent() {
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > this.checkpoint) {
+        this._cleare();
+      }
+    });
+  }
+  _eddClickEvents() {
+    document.addEventListener("click", e => {
+      if (window.innerWidth > this.checkpoint) {
+        return;
+      }
+
+      if ($(e.target).is(`${this.tuggleBtn}, ${this.tuggleBtnContent}`)) {
+        this._toggleNav(true);
+      } else if ($(e.target).is(`${this.navLink}, ${this.navLinkContent}`)) {
+        this._toggleNav(false);
+      } else if ($(e.target).is(`${this.nav}, ${this.navContent}`)) {
+        return;
+      }
+    });
+  }
+  _cleare() {
+    this._toggleNav(false);
+  }
+  _toggleNav(ifNavClosed) {
+    if (ifNavClosed || this.$nav.hasClass(this.state)) {
+      this.$nav.toggleClass(this.state);
+    }
+  }}
+
+
+class ChangeNavIfWindowScroll {
+  constructor(options) {
+    this.options = options;
+    this.nav = document.querySelector(this.options.nav);
+    this.state = this.options.state;
+    this.heightActivateState = this.options.heightActivateState;
+
+    this._startToggleState();
+  }
+  _startToggleState() {
+    $(window).on("scroll", () => {
+      const scrolled = window.pageYOffset || document.documentElement.scrollTop;
+      const classList = this.nav.classList;
+
+      if (scrolled > this.heightActivateState) {
+        if (!classList.contains(this.state)) classList.add(this.state);
+      } else {
+        if (classList.contains(this.state)) classList.remove(this.state);
+      }
+    });
+  }}
+
+
+class ScrollToAnchor {
+  constructor(options) {
+    this.nav = options.nav;
+    this.topPosition = options.topPosition;
+    this.animationTime = options.animationTime;
+
+    this._scrollToEventsListener();
+  }
+
+  _scrollToEventsListener() {
+    document.querySelectorAll(`${this.nav} a[href^="#"]`).forEach(el => {
+      el.addEventListener("click", event => {
+        console.log(event);
+        window.scrollTo(0, 0);
+      });
+    });
+
+    //     $(`${this.nav} a[href^="#"]`).click(() => {
+    //       const el = $(this).attr("href");
+
+    //       window.scrollTo({
+    //         top: $(el).offset().top - this.topPosition,
+    //         behavior: "smooth"
+    //       });
+
+    //       // $("body, html")
+    //       //   .stop()
+    //       //   .animate(
+    //       //     {
+    //       //       scrollTop: $(el).offset().top - this.topPosition
+    //       //     },
+    //       //     this.animationTime
+    //       //   );
+
+    //       return false;
+    //     });
+  }}
+
+
+// if HTML DOM is ready
+window.onload = function () {
+  // options for responsiveNav
+  const navOptions = {
+    nav: ".main-nav", // DOM elemrnt (class or id)
+    tuggleBtn: ".tuggle-btn", // DOM elemrnt (class or id)
+    tuggleContent: ".tuggle-content", // DOM elemrnt (class or id)
+    navLink: ".nav-link", // DOM elemrnt (class or id)
+    state: "open", // Which (class or id) use to change 'nav' of page if will be the size to screen is less checkpoint.
+    checkpoint: 860 // Size for screen width when we use mobile menu.
+  };
+
+  const responsiveNav = new ResponsiveNav(navOptions); // created new responsiveNav.
+
+  // options for changeNavIfWindowScroll
+  const changeNavIfWindowScrollOptions = {
+    nav: ".main-nav", // DOM elemrnt (class or id)
+    state: "active", // Which (class or id) use to change 'nav' of page if will be the scroll.
+    heightActivateState: 150 // How many pixels will scroll page when we use the new state for nav.
+  };
+
+  // created new changeNavIfWindowScroll.
+  const changeNavIfWindowScroll = new ChangeNavIfWindowScroll(
+  changeNavIfWindowScrollOptions);
+
+
+  // otptions for ScrollToAnchor
+  const scrollToAnchorOptions = {
+    nav: ".main-nav", // DOM elemrnt (class or id)
+    topPosition: 100, // how many px to top position stop animation scroll (px)
+    animationTime: 1000 // animation scroll time (ms)
+  };
+
+  // create new ScrollToAnchor
+  const scrollToAnchor = new ScrollToAnchor(scrollToAnchorOptions);
+};
+
+    
+      </script>
+
+<footer class="bg-primary text-center text-white">
+  <!-- Grid container -->
+  <div class="container p-4">
+
+
+
+
+  </div>
+  <!-- Grid container -->
+
+  <!-- Copyright -->
+  <div class="text-center p-3" style="background-color: rgba(77, 112, 253, 0.2)">
+    <br>
+    <br>
+    <h3 style="text-align: center;">© 2023 Copyright: MARS HOSPITALS</h3>
+    <br>
+    <br>
+  </div>
+  <!-- Copyright -->
+
+</footer>
+<!-- Footer -->
+
+
+</body>
+</html>
